@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かいご手帳 ｜ 介護の連絡先をひとまとめに</title>
+<meta name="description" content="介護認定、ケアマネ、介護サービス、かかりつけ医、緊急連絡先を大きな文字でまとめて管理。PDFで一覧表も作れる無料のアプリです。">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="かいご手帳">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1a1a1a; --sub:#555; --line:#d8d3c8;
+    --main:#1f5f8b; --main-ink:#fff; --accent:#c0392b; --soft:#e8f0f6; --ok:#2e7d4f;
+  }
+  *{box-sizing:border-box}
+  html{font-size:20px}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 120px}
+  header{padding:8px 4px 16px}
+  h1{font-size:1.6rem;margin:0}
+  .lead{color:var(--sub);margin:4px 0 0;font-size:1rem}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 18px}
+  .card h2{font-size:1.3rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  .card h2 .tag{font-size:.85rem;background:var(--soft);color:var(--main);padding:2px 12px;border-radius:999px;font-weight:700}
+  .row{padding:10px 0;border-top:1px dashed var(--line)}
+  .row:first-of-type{border-top:none}
+  .lbl{font-size:.9rem;color:var(--sub);display:block}
+  .val{font-size:1.25rem;font-weight:700;word-break:break-all}
+  .val.empty{color:#aaa;font-weight:400}
+  .big-level{font-size:2rem;font-weight:700;color:var(--main)}
+  .tel{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:var(--ok);color:#fff;
+    text-decoration:none;padding:10px 18px;border-radius:12px;font-size:1.1rem;font-weight:700}
+  .note{background:#fff6e5;border-left:6px solid #e0a020;padding:10px 12px;border-radius:8px;font-size:1.1rem;font-weight:700;white-space:pre-wrap}
+  .pay{display:inline-block;padding:4px 14px;border-radius:8px;background:var(--soft);font-weight:700;font-size:1.15rem}
+  button{font-family:inherit;font-size:1.1rem;font-weight:700;border-radius:12px;cursor:pointer;min-height:56px;padding:0 20px}
+  .btn{background:var(--main);color:var(--main-ink);border:none}
+  .btn-ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .btn-danger{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn-wide{width:100%}
+  .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .actions button{flex:1}
+  .add{width:100%;min-height:72px;font-size:1.25rem;border:3px dashed var(--main);background:#fff;color:var(--main)}
+  /* form */
+  .field{margin:0 0 18px}
+  .field label{display:block;font-weight:700;font-size:1.05rem;margin-bottom:6px}
+  .field .hint{font-size:.85rem;color:var(--sub);margin:-2px 0 6px}
+  input,select,textarea{width:100%;font-family:inherit;font-size:1.2rem;padding:14px;border:2px solid #b9b2a3;border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid #7fb3d8;border-color:var(--main)}
+  textarea{min-height:110px;resize:vertical}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice.three{grid-template-columns:1fr 1fr 1fr}
+  .choice label{margin:0}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .choice span{display:flex;align-items:center;justify-content:center;min-height:60px;border:2px solid #b9b2a3;border-radius:12px;background:#fff;font-weight:700;font-size:1.1rem;text-align:center;padding:4px}
+  .choice input:checked + span{background:var(--main);color:#fff;border-color:var(--main)}
+  .choice input:focus-visible + span{outline:3px solid #7fb3d8}
+  .sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10;display:none}
+  .sheet.open{display:block}
+  .sheet-head{position:sticky;top:0;background:var(--main);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+  .sheet-head h2{margin:0;font-size:1.3rem}
+  .sheet-head button{background:#fff;color:var(--main);border:none;min-height:48px}
+  .sheet-foot{position:sticky;bottom:0;background:var(--bg);padding:12px 0 18px;display:flex;gap:10px}
+  .sheet-foot button{flex:1}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:16px;padding:24px;max-width:460px;width:100%}
+  .modal p{font-size:1.2rem;font-weight:700;margin:0 0 18px}
+  .status{font-size:.85rem;color:var(--sub);text-align:center;margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:14px 24px;border-radius:12px;font-size:1.1rem;font-weight:700;display:none;z-index:30}
+  .toast.show{display:block}
+  .size-bar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:6px;font-size:.9rem;color:var(--sub)}
+  .size-bar button{min-height:44px;padding:0 14px;font-size:1rem}
+  .acc{padding:0;overflow:hidden}
+  .acc-head{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:2px;background:#fff;border:none;padding:16px 18px;min-height:76px;text-align:left;color:var(--ink)}
+  .acc-title{font-size:1.3rem;font-weight:700;grid-column:1;grid-row:1}
+  .acc-sum{grid-column:1;grid-row:2;font-size:1rem;color:var(--main);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acc-sum:empty{display:none}
+  .acc-icon{grid-column:2;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--main);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:transform .2s}
+  .acc.open .acc-icon{transform:rotate(180deg)}
+  .acc.open .acc-head{border-bottom:2px solid var(--line)}
+  .acc-body{display:none;padding:6px 18px 16px}
+  .acc.open .acc-body{display:block}
+  .sub{font-size:1.15rem;margin:22px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+  .item{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fcfbf8}
+  .item h3{font-size:1.2rem;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .item h3 .tag{font-size:.85rem;background:var(--soft);color:var(--main);padding:2px 12px;border-radius:999px}
+  .ad-area{margin-top:28px;padding:14px 0 4px;border-top:1px solid var(--line);color:var(--sub)}
+  .ad-label{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.05em;color:var(--sub);background:#ebe7de;border-radius:6px;padding:2px 10px;margin:0 0 10px}
+  #adList a{display:block;color:var(--main);padding:6px 0;text-decoration:underline;font-size:.9rem}
+  .ad-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;margin:0 0 8px}
+  .ad-copy{margin:0 2px 6px;font-size:max(16px,.9rem);line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+  .ad-copy .ph{display:inline-block}
+  .ad-banner{text-align:center;line-height:0;position:relative}
+  .ad-banner a{display:inline-block;max-width:100%;text-decoration:none}
+  .ad-banner img{max-width:100%;height:auto;vertical-align:bottom}
+  .ad-banner img[width="1"]{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0}
+  .nowrap{display:inline-block}
+  .ad-note{font-size:.75rem;margin:4px 0 0}
+  .inline-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--soft);color:var(--main);border:none;border-radius:12px;padding:0 16px;min-height:60px}
+  .inline-toggle[aria-expanded="true"] .it-icon{transform:rotate(180deg)}
+  .it-icon{transition:transform .2s}
+  #cmOfficeView{margin-top:6px}
+  .empty-box{text-align:center;color:var(--sub);padding:10px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="size-bar">文字の大きさ
+    <button class="btn-ghost" data-size="18">小</button>
+    <button class="btn-ghost" data-size="20">中</button>
+    <button class="btn-ghost" data-size="24">大</button>
+  </div>
+  <header>
+    <h1>かいご手帳</h1>
+    <p class="lead" id="whoLead">介護の連絡先をひとまとめに</p>
+  </header>
+
+  <div id="installHint" class="install-hint" style="display:none"></div>
+  <p class="lead" style="margin:0 4px 10px">▼ をタップすると中身が開きます</p>
+
+  <!-- 利用者・緊急連絡先 -->
+  <section class="card acc">
+    <button class="acc-head" aria-expanded="false"><span class="acc-title">利用者・緊急連絡先</span><span class="acc-sum" id="sumPerson"></span><span class="acc-icon" aria-hidden="true">▼</span></button>
+    <div class="acc-body">
+      <div id="personView"></div>
+      <div class="actions"><button class="btn-ghost btn-wide" id="editPerson">利用者氏名を書きかえる</button></div>
+      <h3 class="sub">緊急連絡先（家族など）</h3>
+      <div id="contactList"></div>
+      <button class="add" id="addContact">＋ 緊急連絡先を追加する</button>
+    </div>
+  </section>
+
+  <!-- 認定・ケアマネ -->
+  <section class="card acc">
+    <button class="acc-head" aria-expanded="false"><span class="acc-title">介護認定</span><span class="acc-sum" id="sumBasic"></span><span class="acc-icon" aria-hidden="true">▼</span></button>
+    <div class="acc-body">
+      <div id="basicView"></div>
+      <div class="actions"><button class="btn-ghost btn-wide" id="editBasic">この内容を書きかえる</button></div>
+    </div>
+  </section>
+
+  <!-- 既往歴など -->
+  <section class="card acc">
+    <button class="acc-head" aria-expanded="false"><span class="acc-title">既往歴・持病・お薬</span><span class="acc-sum" id="sumHealth"></span><span class="acc-icon" aria-hidden="true">▼</span></button>
+    <div class="acc-body">
+      <div id="healthView"></div>
+      <div class="actions"><button class="btn-ghost btn-wide" id="editHealth">この内容を書きかえる</button></div>
+    </div>
+  </section>
+
+  <!-- 医療機関 -->
+  <section class="card acc">
+    <button class="acc-head" aria-expanded="false"><span class="acc-title">かかりつけ医療機関</span><span class="acc-sum" id="sumClinic"></span><span class="acc-icon" aria-hidden="true">▼</span></button>
+    <div class="acc-body">
+      <div id="clinicList"></div>
+      <button class="add" id="addClinic">＋ 医療機関を追加する</button>
+    </div>
+  </section>
+
+  <!-- 担当ケアマネ（いつも表示） -->
+  <h2 style="font-size:1.35rem;margin:26px 4px 12px">担当ケアマネ</h2>
+  <section class="card" id="cmCard">
+    <div id="cmView"></div>
+    <div class="row">
+      <button class="inline-toggle" id="cmOfficeToggle" aria-expanded="false"><span>事業所の情報を見る</span><span class="it-icon" aria-hidden="true">▼</span></button>
+      <div id="cmOfficeView" style="display:none"></div>
+    </div>
+    <div class="actions"><button class="btn-ghost btn-wide" id="editCm">ケアマネ情報を書きかえる</button></div>
+  </section>
+
+  <h2 style="font-size:1.35rem;margin:26px 4px 12px">利用しているサービス</h2>
+  <div id="serviceList"></div>
+  <button class="add" id="addService">＋ サービスを追加する</button>
+
+  <button class="btn btn-wide" id="pdfBtn" style="margin-top:26px;min-height:72px;font-size:1.25rem">📄 PDFで保存する（A4一覧表）</button>
+  <p class="status" id="pdfNote">救急や入院のときに見せたり、印刷して冷蔵庫に貼ったり、LINEで家族に送ったりできます</p>
+
+  <section class="card acc" style="margin-top:22px">
+    <button class="acc-head" aria-expanded="false"><span class="acc-title">バックアップ</span><span class="acc-sum">機種変更のときに</span><span class="acc-icon" aria-hidden="true">▼</span></button>
+    <div class="acc-body">
+      <p style="margin:6px 0 12px">スマホを買いかえる時や、データが消えた時のために、ときどきバックアップを保存しておくと安心です。</p>
+      <div class="actions" style="flex-direction:column">
+        <button class="btn-ghost btn-wide" id="backupBtn">💾 バックアップを保存する</button>
+        <button class="btn-ghost btn-wide" id="restoreBtn">📂 バックアップから戻す</button>
+      </div>
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+    </div>
+  </section>
+
+  <p class="status" id="status">読み込み中…</p>
+
+  <a class="feedback-btn" href="https://forms.gle/mXp11CdGib4zygV28" target="_blank" rel="noopener">💬 ご意見・ご要望を送る</a>
+  <p class="status" style="margin-top:6px">2分ほどのアンケートです。今後のアップデートに使わせていただきます</p>
+
+  <!-- 広告枠 -->
+  <aside id="adArea" class="ad-area" style="display:none" aria-label="広告">
+    <div class="ad-label">PR・広告</div>
+    <div id="adList"></div><div id="adBanners"></div>
+    <p class="ad-note">※このアプリにはプロモーションが含まれます</p>
+  </aside>
+  <p class="status" style="margin-top:18px"><a href="privacy.html" style="color:var(--sub)">プライバシーポリシー・ご利用にあたって</a></p>
+  <p class="status" style="margin-top:4px"><span class="nowrap">運営：虻川 智代</span><span class="nowrap">（群馬県高崎市・個人）</span></p>
+  <p class="status" style="margin-top:4px"><span id="appVersion"><span class="nowrap">バージョン 1.5.1</span><span class="nowrap">（2026年11月24日更新）</span></span>　<a class="nowrap" href="changelog.html" style="color:var(--sub)">更新履歴</a></p>
+</div>
+
+<!-- PDF用レイアウト（画面外） -->
+<div id="printArea" style="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#000;font-family:'BIZ UDPGothic',sans-serif"></div>
+
+<!-- 基本情報 編集 -->
+<div class="sheet" id="basicSheet" role="dialog" aria-modal="true" aria-labelledby="basicTitle">
+  <div class="sheet-head"><h2 id="basicTitle">介護認定</h2><button data-close="basicSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="basicForm">
+      <div class="field">
+        <label>介護認定の度合い</label>
+        <div class="choice three" id="levelChoice"></div>
+      </div>
+      <div class="field"><label for="b_expire">認定の有効期限</label><p class="hint">分かれば入力してください</p><input id="b_expire" name="expire" type="date"></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="basicSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- サービス 編集 -->
+<div class="sheet" id="svcSheet" role="dialog" aria-modal="true" aria-labelledby="svcTitle">
+  <div class="sheet-head"><h2 id="svcTitle">サービス</h2><button data-close="svcSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="svcForm">
+      <div class="field"><label for="s_kind">サービスの種類</label>
+        <select id="s_kind" name="kind">
+          <option value="">選んでください</option>
+          <option>デイサービス</option><option>デイケア</option><option>訪問介護（ヘルパー）</option>
+          <option>訪問看護</option><option>訪問入浴</option><option>訪問リハビリ</option>
+          <option>ショートステイ</option><option>福祉用具レンタル</option><option>配食サービス</option><option>その他</option>
+        </select>
+      </div>
+      <div class="field"><label for="s_name">事業者名</label><input id="s_name" name="name" placeholder="例）〇〇デイサービスセンター"></div>
+      <div class="field"><label for="s_tel">代表の連絡先（電話）</label><input id="s_tel" name="tel" type="tel" inputmode="tel" placeholder="例）027-000-0000"></div>
+      <div class="field"><label for="s_ctel">お休み（キャンセル）の連絡先</label><p class="hint">代表と同じなら空けておいてOK</p><input id="s_ctel" name="cancelTel" type="tel" inputmode="tel" placeholder="例）090-0000-0000"></div>
+      <div class="field"><label for="s_note">キャンセルについての備考</label><p class="hint">例）前日17時までに連絡。当日は料金がかかる</p><textarea id="s_note" name="note"></textarea></div>
+      <div class="field">
+        <label>支払い方法</label>
+        <div class="choice three">
+          <label><input type="radio" name="pay" value="引落し"><span>口座引落し</span></label>
+          <label><input type="radio" name="pay" value="現金"><span>現金</span></label>
+          <label><input type="radio" name="pay" value="振込"><span>振込</span></label>
+        </div>
+      </div>
+      <div class="field" id="debitField"><label for="s_day">引落日</label>
+        <select id="s_day" name="debitDay"><option value="">選んでください</option></select>
+      </div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="svcSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+      <button type="button" class="btn-danger btn-wide" id="delSvc" style="margin-top:8px">このサービスを削除する</button>
+    </form>
+  </div>
+</div>
+
+<!-- ケアマネ 編集 -->
+<div class="sheet" id="cmSheet" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="sheet-head"><h2 id="cmTitle">担当ケアマネ</h2><button data-close="cmSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="cmForm">
+      <div class="field"><label for="m_name">ケアマネの氏名</label><input id="m_name" name="cmName" placeholder="例）山田 太郎"></div>
+      <div class="field"><label for="m_tel">ケアマネの連絡先（電話）</label><p class="hint">ケアマネさん直通の携帯などがあれば</p><input id="m_tel" name="cmTel" type="tel" inputmode="tel" placeholder="例）090-0000-0000"></div>
+      <div class="field"><label for="m_office">事業所名</label><input id="m_office" name="cmOffice" placeholder="例）〇〇居宅介護支援事業所"></div>
+      <div class="field"><label for="m_otel">事業所の連絡先（電話）</label><input id="m_otel" name="cmOfficeTel" type="tel" inputmode="tel" placeholder="例）027-123-4567"></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="cmSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- 利用者 編集 -->
+<div class="sheet" id="personSheet" role="dialog" aria-modal="true" aria-labelledby="personTitle">
+  <div class="sheet-head"><h2 id="personTitle">利用者氏名</h2><button data-close="personSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="personForm">
+      <div class="field"><label for="p_name">利用者氏名</label><input id="p_name" name="name" placeholder="例）高崎 花子"></div>
+      <div class="field"><label for="p_kana">ふりがな</label><input id="p_kana" name="kana" placeholder="例）たかさき はなこ"></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="personSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- 緊急連絡先 編集 -->
+<div class="sheet" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="sheet-head"><h2 id="contactTitle">緊急連絡先</h2><button data-close="contactSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="contactForm">
+      <div class="field"><label for="k_name">お名前</label><input id="k_name" name="name" placeholder="例）高崎 一郎"></div>
+      <div class="field"><label for="k_rel">続柄</label><input id="k_rel" name="relation" placeholder="例）長男、娘、姪"></div>
+      <div class="field"><label for="k_tel">電話番号</label><input id="k_tel" name="tel" type="tel" inputmode="tel" placeholder="例）090-0000-0000"></div>
+      <div class="field"><label for="k_tel2">もう一つの電話番号</label><p class="hint">自宅・勤務先など。なければ空けておいてOK</p><input id="k_tel2" name="tel2" type="tel" inputmode="tel"></div>
+      <div class="field"><label for="k_note">備考</label><p class="hint">例）平日の昼は携帯へ。車で30分の距離</p><textarea id="k_note" name="note"></textarea></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="contactSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+      <button type="button" class="btn-danger btn-wide" id="delContact" style="margin-top:8px">この連絡先を削除する</button>
+    </form>
+  </div>
+</div>
+
+<!-- 既往歴 編集 -->
+<div class="sheet" id="healthSheet" role="dialog" aria-modal="true" aria-labelledby="healthTitle">
+  <div class="sheet-head"><h2 id="healthTitle">既往歴・持病・お薬</h2><button data-close="healthSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="healthForm">
+      <div class="field"><label for="h_hist">既往歴（これまでの病気・手術）</label><p class="hint">例）2019年 脳梗塞で入院、2022年 白内障の手術</p><textarea id="h_hist" name="history"></textarea></div>
+      <div class="field"><label for="h_chronic">今治療中の持病</label><p class="hint">例）高血圧、糖尿病</p><textarea id="h_chronic" name="chronic"></textarea></div>
+      <div class="field"><label for="h_meds">飲んでいるお薬</label><p class="hint">お薬手帳を見ながら。例）アムロジピン 朝1錠</p><textarea id="h_meds" name="meds"></textarea></div>
+      <div class="field"><label for="h_allergy">アレルギー（薬・食べ物）</label><p class="hint">なければ「なし」と書いておくと安心です</p><input id="h_allergy" name="allergy"></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="healthSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- 医療機関 編集 -->
+<div class="sheet" id="clinicSheet" role="dialog" aria-modal="true" aria-labelledby="clinicTitle">
+  <div class="sheet-head"><h2 id="clinicTitle">医療機関</h2><button data-close="clinicSheet">閉じる</button></div>
+  <div class="wrap">
+    <form id="clinicForm">
+      <div class="field"><label for="c_name">病院・クリニック名</label><input id="c_name" name="name" placeholder="例）〇〇内科クリニック"></div>
+      <div class="field"><label for="c_dept">診療科</label><input id="c_dept" name="dept" placeholder="例）内科、整形外科、歯科"></div>
+      <div class="field"><label for="c_doc">主治医の名前</label><input id="c_doc" name="doctor" placeholder="例）佐藤先生"></div>
+      <div class="field"><label for="c_tel">電話番号</label><input id="c_tel" name="tel" type="tel" inputmode="tel" placeholder="例）027-000-0000"></div>
+      <div class="field"><label for="c_note">備考</label><p class="hint">例）毎月第2火曜に通院、診察券番号 12345、訪問診療あり</p><textarea id="c_note" name="note"></textarea></div>
+      <div class="sheet-foot"><button type="button" class="btn-ghost" data-close="clinicSheet">やめる</button><button type="submit" class="btn">保存する</button></div>
+      <button type="button" class="btn-danger btn-wide" id="delClinic" style="margin-top:8px">この医療機関を削除する</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true">
+  <div class="box"><p id="confirmMsg"></p>
+    <div class="actions"><button class="btn-ghost" id="confirmNo">やめる</button><button class="btn-danger" id="confirmYes">削除する</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
