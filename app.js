@@ -1,6 +1,6 @@
 // かいご手帳 アプリ本体
 // 更新したら APP_VERSION と APP_UPDATED を書きかえ、changelog.html にも追記してください。
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.6.1";
 const APP_UPDATED = "2026-12-04";
 (function(){
   // ===== 広告の設定 =====
@@ -13,16 +13,16 @@ const APP_UPDATED = "2026-12-04";
   // 案内文つきバナー広告：{copy:"案内文", html:`A8.net等の広告リンクコード`} の形で並べます。
   // 案内文の改行は \n 、スマホで折り返してよい区切りは | で入れます。上から順に表示されます。
   const AD_ITEMS=[
-    { // 1. 宅配食（メディカルフードサービス）320x50　slot:"inline" … PDFボタンの下に単独で表示
+    { // 1. 宅配食（メディカルフードサービス）336x280　slot:"inline" … PDFボタンの下に単独で表示
       slot:"inline",
       copy:"介護や仕事で、|食事の準備まで|手が回らない日に。\n宅配食の|メニュー・料金を|確認できます。",
-      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+5AIRWI+4GYQ+61RI9" rel="nofollow"><img border="0" width="320" height="50" alt="健康宅配食 メディカルフードサービス" src="https://www25.a8.net/svt/bgt?aid=261116219320&wid=003&eno=01&mid=s00000020861001016000&mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGMKB+5AIRWI+4GYQ+61RI9" alt="">`},
-    { // 2. 布団丸洗い 234x60
+      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+5AIRWI+4GYQ+5ZU29" rel="nofollow"><img border="0" width="336" height="280" alt="健康宅配食 メディカルフードサービス" src="https://www23.a8.net/svt/bgt?aid=261116219320&wid=003&eno=01&mid=s00000020861001007000&mc=1"></a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGMKB+5AIRWI+4GYQ+5ZU29" alt="">`},
+    { // 2. 布団丸洗い 300x250
       copy:"介護で布団を|干すのが|大変なときに。\n布団の丸洗いを|宅配で頼める|サービスです。",
-      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+D2CI82+1S5Q+63H8H" rel="nofollow"><img border="0" width="234" height="60" alt="広告" src="https://www24.a8.net/svt/bgt?aid=261116222790&wid=003&eno=01&mid=s00000008315001024000&mc=1"></a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGMKE+D2CI82+1S5Q+63H8H" alt="">`},
-    { // 3. 家事代行サービス 120x60
+      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+D2CI82+1S5Q+6EER5" rel="nofollow"><img border="0" width="300" height="250" alt="布団の丸洗い宅配サービス" src="https://www25.a8.net/svt/bgt?aid=261116222790&wid=003&eno=01&mid=s00000008315001075000&mc=1"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGMKE+D2CI82+1S5Q+6EER5" alt="">`},
+    { // 3. 家事代行サービス 300x250
       copy:"介護で家事まで|手が回らないときに。\n家事代行サービスの|内容・料金を|確認できます。",
-      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+E0A7PE+5Y56+5YZ75" rel="nofollow"><img border="0" width="120" height="60" alt="広告" src="https://www27.a8.net/svt/bgt?aid=261116222847&wid=003&eno=01&mid=s00000027753001003000&mc=1"></a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGMKE+E0A7PE+5Y56+5YZ75" alt="">`},
+      html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" rel="nofollow"><img border="0" width="300" height="250" alt="家事代行サービス" src="https://www29.a8.net/svt/bgt?aid=261116222847&wid=003&eno=01&mid=s00000027753001005000&mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" alt="">`},
   ];
   (function renderAds(){
     const list=ADS.filter(a=>a&&a.text&&/^https:\/\//.test(a.url||""));
