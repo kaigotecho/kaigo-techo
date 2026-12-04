@@ -27,7 +27,8 @@
   h1{font-size:1.6rem;margin:0}
   .lead{color:var(--sub);margin:4px 0 0;font-size:1rem}
   .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 18px}
-  .card h2{font-size:1.3rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  .card h2{font-size:1.3rem;margin:0 0 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+  .card h2 .tag,.item h3 .tag{white-space:nowrap}
   .card h2 .tag{font-size:.85rem;background:var(--soft);color:var(--main);padding:2px 12px;border-radius:999px;font-weight:700}
   .row{padding:10px 0;border-top:1px dashed var(--line)}
   .row:first-of-type{border-top:none}
@@ -102,6 +103,9 @@
   .ad-banner img{max-width:100%;height:auto;vertical-align:bottom}
   .ad-banner img[width="1"]{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0}
   .nowrap{display:inline-block}
+  .feedback-btn{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:60px;border:2px solid var(--main);border-radius:12px;background:#fff;color:var(--main);font-weight:700;font-size:1.1rem;text-decoration:none;padding:6px 12px;text-align:center}
+  .ad-inline{margin-top:24px;padding:0;border-top:none}
+  .ad-inline .ad-card{margin:0}
   .ad-note{font-size:.75rem;margin:4px 0 0}
   .inline-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--soft);color:var(--main);border:none;border-radius:12px;padding:0 16px;min-height:60px}
   .inline-toggle[aria-expanded="true"] .it-icon{transform:rotate(180deg)}
@@ -179,16 +183,22 @@
   <div id="serviceList"></div>
   <button class="add" id="addService">＋ サービスを追加する</button>
 
-  <button class="btn btn-wide" id="pdfBtn" style="margin-top:26px;min-height:72px;font-size:1.25rem">📄 PDFで保存する（A4一覧表）</button>
+  <button class="btn btn-wide" id="pdfBtn" style="margin-top:26px;min-height:72px;font-size:1.2rem;line-height:1.35;padding:8px 12px"><span class="nowrap">📄 PDFで保存する</span><span class="nowrap">（A4一覧表）</span></button>
   <p class="status" id="pdfNote">救急や入院のときに見せたり、印刷して冷蔵庫に貼ったり、LINEで家族に送ったりできます</p>
+
+  <!-- 広告（宅配食）：連絡先・PDFの操作の後、バックアップの前に1枠だけ表示 -->
+  <aside id="adInline" class="ad-area ad-inline" style="display:none" aria-label="広告">
+    <div class="ad-label">PR・広告</div>
+    <div id="adInlineSlot"></div>
+  </aside>
 
   <section class="card acc" style="margin-top:22px">
     <button class="acc-head" aria-expanded="false"><span class="acc-title">バックアップ</span><span class="acc-sum">機種変更のときに</span><span class="acc-icon" aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <p style="margin:6px 0 12px">スマホを買いかえる時や、データが消えた時のために、ときどきバックアップを保存しておくと安心です。</p>
       <div class="actions" style="flex-direction:column">
-        <button class="btn-ghost btn-wide" id="backupBtn">💾 バックアップを保存する</button>
-        <button class="btn-ghost btn-wide" id="restoreBtn">📂 バックアップから戻す</button>
+        <button class="btn-ghost btn-wide" id="backupBtn" style="font-size:1rem;padding:6px 10px">💾 バックアップを保存する</button>
+        <button class="btn-ghost btn-wide" id="restoreBtn" style="font-size:1rem;padding:6px 10px">📂 バックアップから戻す</button>
       </div>
       <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
     </div>
@@ -207,7 +217,7 @@
   </aside>
   <p class="status" style="margin-top:18px"><a href="privacy.html" style="color:var(--sub)">プライバシーポリシー・ご利用にあたって</a></p>
   <p class="status" style="margin-top:4px"><span class="nowrap">運営：虻川 智代</span><span class="nowrap">（群馬県高崎市・個人）</span></p>
-  <p class="status" style="margin-top:4px"><span id="appVersion"><span class="nowrap">バージョン 1.5.1</span><span class="nowrap">（2026年11月24日更新）</span></span>　<a class="nowrap" href="changelog.html" style="color:var(--sub)">更新履歴</a></p>
+  <p class="status" style="margin-top:4px"><span id="appVersion"><span class="nowrap">バージョン 1.6.0</span><span class="nowrap">（2026年12月4日更新）</span></span>　<a class="nowrap" href="changelog.html" style="color:var(--sub)">更新履歴</a></p>
 </div>
 
 <!-- PDF用レイアウト（画面外） -->

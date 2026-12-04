@@ -1,7 +1,7 @@
 // かいご手帳 アプリ本体
 // 更新したら APP_VERSION と APP_UPDATED を書きかえ、changelog.html にも追記してください。
-const APP_VERSION = "1.5.1";
-const APP_UPDATED = "2026-11-24";
+const APP_VERSION = "1.6.0";
+const APP_UPDATED = "2026-12-04";
 (function(){
   // ===== 広告の設定 =====
   // A8.net等で発行した「テキストリンク」のURLと表示文を入れてください。
@@ -13,7 +13,8 @@ const APP_UPDATED = "2026-11-24";
   // 案内文つきバナー広告：{copy:"案内文", html:`A8.net等の広告リンクコード`} の形で並べます。
   // 案内文の改行は \n 、スマホで折り返してよい区切りは | で入れます。上から順に表示されます。
   const AD_ITEMS=[
-    { // 1. 宅配食（メディカルフードサービス）320x50
+    { // 1. 宅配食（メディカルフードサービス）320x50　slot:"inline" … PDFボタンの下に単独で表示
+      slot:"inline",
       copy:"介護や仕事で、|食事の準備まで|手が回らない日に。\n宅配食の|メニュー・料金を|確認できます。",
       html:`<a href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+5AIRWI+4GYQ+61RI9" rel="nofollow"><img border="0" width="320" height="50" alt="健康宅配食 メディカルフードサービス" src="https://www25.a8.net/svt/bgt?aid=261116219320&wid=003&eno=01&mid=s00000020861001016000&mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGMKB+5AIRWI+4GYQ+61RI9" alt="">`},
     { // 2. 布団丸洗い 234x60
@@ -28,16 +29,20 @@ const APP_UPDATED = "2026-11-24";
     const items=AD_ITEMS.filter(x=>x&&typeof x.html==="string"&&x.html.trim());
     if(!list.length&&!items.length)return;
     const bx=document.getElementById("adBanners");
+    const inlineSlot=document.getElementById("adInlineSlot");
+    let bottomCount=list.length;
     items.forEach(x=>{
       const card=document.createElement("div");card.className="ad-card";
       if(x.copy){const p=document.createElement("p");p.className="ad-copy";x.copy.split("\n").forEach((line,i)=>{if(i)p.appendChild(document.createElement("br"));line.split("|").forEach(t=>{const sp=document.createElement("span");sp.className="ph";sp.textContent=t;p.appendChild(sp)})});card.appendChild(p)}
       const b=document.createElement("div");b.className="ad-banner";b.innerHTML=x.html;
       b.querySelectorAll("a").forEach(a=>{a.target="_blank";a.rel="nofollow sponsored noopener"});
-      card.appendChild(b);bx.appendChild(card);
+      card.appendChild(b);
+      if(x.slot==="inline"&&inlineSlot){inlineSlot.appendChild(card);document.getElementById("adInline").style.display="block";}
+      else{bx.appendChild(card);bottomCount++;}
     });
     const box=document.getElementById("adList");
     list.forEach(a=>{const el=document.createElement("a");el.href=a.url;el.textContent=a.text;el.target="_blank";el.rel="nofollow sponsored noopener";box.appendChild(el)});
-    document.getElementById("adArea").style.display="block";
+    if(bottomCount)document.getElementById("adArea").style.display="block";
   })();
 
   const LEVELS=["要支援1","要支援2","要介護1","要介護2","要介護3","要介護4","要介護5","申請中","未定"];
@@ -306,7 +311,7 @@ const APP_UPDATED = "2026-11-24";
     if(!state.contacts.length)blocks.push(`<div style="${P.wrap}padding-top:8px;font-size:18px">登録なし</div>`);
     state.contacts.forEach((k,i)=>{
       blocks.push(`<div style="${P.wrap}padding-top:10px">
-        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(k.name||"（名前なし）")}${k.relation?`　<span style="font-size:16px;font-weight:400">（${esc(k.relation)}）</span>`:""}</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(k.name||"（名前なし）")}${k.relation?`<span style="font-size:16px;font-weight:400;margin-left:14px;display:inline-block">（${esc(k.relation)}）</span>`:""}</div>
         <table style="width:100%;border-collapse:collapse">${pRow("電話番号",k.tel)}${k.tel2?pRow("もう一つの電話番号",k.tel2):""}${k.note?pRow("備考",k.note):""}</table></div>`);
     });
     blocks.push(`<div style="${P.wrap}padding-top:22px">
@@ -325,7 +330,7 @@ const APP_UPDATED = "2026-11-24";
     if(!state.clinics.length)blocks.push(`<div style="${P.wrap}padding-top:8px;font-size:18px">登録なし</div>`);
     state.clinics.forEach((c,i)=>{
       blocks.push(`<div style="${P.wrap}padding-top:12px">
-        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(c.name||"（病院名なし）")}${c.dept?`　<span style="font-size:16px;font-weight:400">（${esc(c.dept)}）</span>`:""}</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(c.name||"（病院名なし）")}${c.dept?`<span style="font-size:16px;font-weight:400;margin-left:14px;display:inline-block">（${esc(c.dept)}）</span>`:""}</div>
         <table style="width:100%;border-collapse:collapse">${pRow("主治医",c.doctor)}${pRow("電話番号",c.tel)}${pRow("備考",c.note)}</table></div>`);
     });
     blocks.push(`<div style="${P.wrap}padding-top:22px"><div style="font-size:22px;font-weight:700">■ 利用しているサービス（${state.services.length}件）</div></div>`);
@@ -333,7 +338,7 @@ const APP_UPDATED = "2026-11-24";
     state.services.forEach((s,i)=>{
       const pay=s.pay?(s.pay+(s.pay==="引落し"&&s.debitDay?`（引落日：毎月 ${s.debitDay}）`:"")):"";
       blocks.push(`<div style="${P.wrap}padding-top:12px">
-        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(s.name||"（事業者名なし）")}${s.kind?`　<span style="font-size:16px;font-weight:400">（${esc(s.kind)}）</span>`:""}</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:6px">${i+1}. ${esc(s.name||"（事業者名なし）")}${s.kind?`<span style="font-size:16px;font-weight:400;margin-left:14px;display:inline-block">（${esc(s.kind)}）</span>`:""}</div>
         <table style="width:100%;border-collapse:collapse">
           ${pRow("代表の連絡先",s.tel)}${pRow("キャンセル連絡先",s.cancelTel||(s.tel?"代表と同じ":""))}
           ${pRow("キャンセルの備考",s.note)}${pRow("支払い方法",pay)}
@@ -343,7 +348,7 @@ const APP_UPDATED = "2026-11-24";
     return blocks;
   }
   async function makePdf(){
-    const btn=$("pdfBtn");btn.disabled=true;const label=btn.textContent;btn.textContent="PDFを作っています…";
+    const btn=$("pdfBtn");btn.disabled=true;const label=btn.innerHTML;btn.textContent="PDFを作っています…";
     try{
       await ensureLibs();
       try{await document.fonts.ready}catch(e){}
@@ -371,7 +376,7 @@ const APP_UPDATED = "2026-11-24";
       }else{downloadBlob(blob,fname);toast("PDFを保存しました")}
     }catch(e){
       toast("PDFを作れませんでした");
-    }finally{btn.disabled=false;btn.textContent=label}
+    }finally{btn.disabled=false;btn.innerHTML=label}
   }
   $("pdfBtn").onclick=makePdf;
   function downloadBlob(blob,fname){
