@@ -13,7 +13,8 @@
 このことを、次の2つの方法で確かめられるようにしています。
 
 1. **ソースコードの公開**：このリポジトリが、公開中のアプリの中身そのものです。公開サイトはこのリポジトリから Netlify で自動的に配信されます。変更の履歴はコミット履歴と [更新履歴](changelog.html) で確認できます。
-2. **CSP（Content Security Policy）**：[`_headers`](_headers) で、ページから外部への通信（`connect-src 'self'`）、フォーム送信（`form-action 'none'`）、外部スクリプトの実行（`script-src 'self'`）を禁止しています。読み込みを許可しているのは、文字表示用の Google Fonts と、広告（A8.net）の画像だけです。
+2. **CSP（Content Security Policy）**：[`_headers`](_headers) で、フォーム送信（`form-action 'none'`）を禁止し、外部への通信（`connect-src`）と外部スクリプトの実行（`script-src`）は Google アナリティクスだけに限っています。ほかに読み込みを許可しているのは、文字表示用の Google Fonts と、広告（A8.net）の画像だけです。
+3. **利用状況の計測**：[`analytics.js`](analytics.js) で Google アナリティクス 4 に、開いたページと広告のタップだけを送ります。入力欄や保存データ（ローカルストレージ）は読みません。測定IDが空のあいだは何も読み込みません。
 
 ## ファイル構成
 
@@ -21,6 +22,7 @@
 |---|---|
 | `index.html` | 画面 |
 | `app.js` | アプリ本体のプログラム（保存・PDF作成・バックアップなど） |
+| `analytics.js` | 利用状況の計測（Google アナリティクス 4。入力内容は送らない） |
 | `privacy.html` | プライバシーポリシー |
 | `changelog.html` | 更新履歴 |
 | `_headers` | Netlify 用のセキュリティ設定（CSP など） |

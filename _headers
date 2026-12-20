@@ -1,13 +1,13 @@
 # かいご手帳：ブラウザに守らせるセキュリティ設定（Netlifyが自動で読み込みます）
 #
 # Content-Security-Policy（CSP）の意味
-#   connect-src 'self'  … このページから外部のサーバーへデータを送る通信（fetch など）をすべて禁止
+#   connect-src … 外部への通信は Google アナリティクス（利用状況の計測）の送り先だけ許可。それ以外はすべて禁止
 #   form-action 'none'  … フォームの送信先を一切禁止
-#   script-src 'self'   … このサイト自身のプログラム以外は実行させない
-#   img-src             … 画像はこのサイト自身と、広告（A8.net）の画像だけ
+#   script-src  … このサイト自身のプログラムと、Google アナリティクスの計測プログラムだけ実行を許可
+#   img-src     … 画像はこのサイト自身、広告（A8.net）、Google アナリティクスだけ
 #   style-src / font-src … 文字の表示に使う Google Fonts だけ許可
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.a8.net; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.a8.net https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

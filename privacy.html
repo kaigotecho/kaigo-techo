@@ -32,10 +32,10 @@
 <div class="wrap">
   <a class="back" href="./">← かいご手帳にもどる</a>
   <h1>プライバシーポリシー・ご利用にあたって</h1>
-  <p class="small">制定日：2026年11月16日　最終改定日：2026年11月24日（運営者情報を追記）</p>
+  <p class="small">制定日：2026年11月16日　最終改定日：2026年12月20日（利用状況の計測について追記）</p>
 
   <div class="box">
-    <p style="margin:0"><b>かいご手帳に入力した内容（お名前、介護認定、病歴、お薬、連絡先など）は、お使いのスマホやパソコンの中にだけ保存されます。</b>運営者のサーバーやほかの会社に送られることはなく、運営者が内容を見ることもできません。</p>
+    <p style="margin:0"><b>かいご手帳に入力した内容（お名前、介護認定、病歴、お薬、連絡先など）は、お使いのスマホやパソコンの中にだけ保存されます。</b>運営者のサーバーやほかの会社に送られることはなく、運営者が内容を見ることもできません。アプリの改善のために利用状況（開いたページや広告のタップ数）を計測していますが、入力した内容は計測にも使いません。</p>
   </div>
 
   <h2>1. 入力した情報の保存場所</h2>
@@ -49,12 +49,12 @@
   <p>「PDFで保存」と「バックアップを保存」で作ったファイルは、お使いの端末の中で作られます。ファイルをLINEやメールで送ったり、印刷したりした後の取り扱いは、ご利用者さまの責任でお願いします。</p>
 
   <h2>3. 外部に送らないための仕組み</h2>
-  <p>このアプリは、プログラムの中に外部へデータを送る処理を入れていないだけでなく、ブラウザの安全機能「Content Security Policy（CSP）」を使い、<b>このページから外部のサーバーへデータを送る通信そのものを禁止</b>しています。</p>
+  <p>このアプリは、手帳に入力した内容を外部へ送る処理を入れていないだけでなく、ブラウザの安全機能「Content Security Policy（CSP）」を使い、<b>決めた相手以外への通信をブラウザが止める</b>ようにしています。</p>
   <ul>
-    <li>外部への通信（データの送信）：禁止</li>
+    <li>外部への通信（データの送信）：Google アナリティクス（下の「5. 利用状況の計測」）の送り先だけ許可。それ以外はすべて禁止</li>
     <li>フォームの送信：禁止</li>
-    <li>このサイト以外のプログラムの実行：禁止</li>
-    <li>読み込みを許可しているのは、文字の表示に使う Google Fonts と、広告（A8.net）の画像だけです。</li>
+    <li>このサイト以外のプログラムの実行：Google アナリティクスの計測プログラムだけ許可</li>
+    <li>このほかに読み込みを許可しているのは、文字の表示に使う Google Fonts と、広告（A8.net）の画像だけです。</li>
   </ul>
   <p>この設定はブラウザが強制するもので、内容は公開されているため、詳しい方はどなたでも確認できます。アプリを変更したときは、<a href="changelog.html">更新履歴</a>でお知らせします。</p>
 
@@ -65,20 +65,35 @@
     <li>かいご手帳に入力した内容が、広告の会社に送られることはありません。</li>
   </ul>
 
-  <h2>5. アクセスの記録</h2>
-  <p>このアプリを置いているサーバー（ホスティング会社）や、文字の表示・PDF作成に使う外部の配信サービス（Google Fonts）には、通常のウェブサイトと同じように、アクセスした日時やIPアドレスなどが記録されることがあります。入力した内容は含まれません。</p>
+  <h2>5. 利用状況の計測（Google アナリティクス）</h2>
+  <p>アプリをより使いやすくするため、Google LLC の「Google アナリティクス」を使って、利用状況を計測しています。</p>
+  <ul>
+    <li><b>送る情報</b>：開いたページ、広告がタップされたこと（どの広告か・どの場所か）、端末やブラウザの種類、画面の大きさ、おおまかな地域、利用した日時など。</li>
+    <li><b>送らない情報</b>：手帳に入力した内容（お名前、電話番号、介護認定、病歴、お薬、メモなど）や、PDF・バックアップの内容は送りません。計測のプログラムは入力欄や保存データを読まないように作っています。</li>
+    <li><b>Cookie（クッキー）</b>：同じ端末からの2回目以降の利用を数えるために、Google アナリティクスの Cookie を使います。この Cookie には、お名前など個人を特定する情報は含まれません。</li>
+    <li><b>使い道</b>：利用者数やくり返し使っていただいているか、広告がどのくらい見られているかを知り、アプリの改善と運営に役立てます。Google アカウントとのひもづけや、広告のパーソナライズ（興味に合わせた広告）には使わない設定にしています。</li>
+    <li>Google による情報の取り扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</li>
+  </ul>
+  <div class="box" style="margin-top:10px">
+    <p id="analyticsState" style="margin:0 0 10px">計測の設定を確認しています…</p>
+    <button id="analyticsOptOut" type="button" hidden style="font:inherit;font-weight:700;font-size:1rem;padding:12px 18px;border-radius:12px;border:2px solid #1f5f8b;background:#fff;color:#1f5f8b;cursor:pointer">この端末で計測をオフにする</button>
+    <p class="small" style="margin:10px 0 0">オフにすると、この端末のこのブラウザでは計測を行いません（ブラウザのデータを消すと、オンにもどります）。ブラウザ全体で止めたい場合は、Google の<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>も使えます。</p>
+  </div>
 
-  <h2>6. ご利用にあたっての注意</h2>
+  <h2>6. アクセスの記録</h2>
+  <p>このアプリを置いているサーバー（ホスティング会社）や、文字の表示に使う外部の配信サービス（Google Fonts）には、通常のウェブサイトと同じように、アクセスした日時やIPアドレスなどが記録されることがあります。入力した内容は含まれません。</p>
+
+  <h2>7. ご利用にあたっての注意</h2>
   <ul>
     <li>このアプリは、介護に関わる連絡先や情報を整理するためのメモ帳です。医療・介護に関する判断は、医師・ケアマネジャー・各事業所にご確認ください。</li>
     <li>入力内容の正しさや、データが消えたことによる損害について、運営者は責任を負いかねます。大切な情報は、紙やPDFでも控えておくと安心です。</li>
     <li>緊急のときは、ためらわずに119番に電話してください。</li>
   </ul>
 
-  <h2>7. 改定</h2>
+  <h2>8. 改定</h2>
   <p>このポリシーは、必要に応じて改定することがあります。改定したときは、このページと<a href="changelog.html">更新履歴</a>でお知らせします。</p>
 
-  <h2>8. 運営者・お問い合わせ</h2>
+  <h2>9. 運営者・お問い合わせ</h2>
   <p>かいご手帳は、群馬県高崎市在住の個人が開発・運営しています。</p>
   <p>運営者：虻川 智代（個人）<br>所在地：群馬県高崎市<br>お問い合わせ（かいご手帳 運営事務局）：<a href="mailto:kaigotecho.app@gmail.com">kaigotecho.app@gmail.com</a></p>
 
@@ -88,13 +103,14 @@
     <div class="ad-label">PR・広告</div>
     <div class="ad-card">
       <p class="ad-copy"><span class="ph">介護や仕事で、</span><span class="ph">食事の準備まで</span><span class="ph">手が回らない日に。</span><br><span class="ph">宅配食の</span><span class="ph">メニュー・料金を</span><span class="ph">確認できます。</span></p>
-      <div class="ad-banner"><a href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+5CB2PU+4ICQ+5ZMCH" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="300" height="250" alt="宅配食 メディミール" src="https://www26.a8.net/svt/bgt?aid=261116219323&amp;wid=003&amp;eno=01&amp;mid=s00000021041001006000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGMKB+5CB2PU+4ICQ+5ZMCH" alt=""></div>
+      <div class="ad-banner"><a data-ad="medimeal" data-ad-place="privacy" href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+5CB2PU+4ICQ+5ZMCH" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="300" height="250" alt="宅配食 メディミール" src="https://www26.a8.net/svt/bgt?aid=261116219323&amp;wid=003&amp;eno=01&amp;mid=s00000021041001006000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGMKB+5CB2PU+4ICQ+5ZMCH" alt=""></div>
     </div>
     <div class="ad-card">
       <p class="ad-copy"><span class="ph">介護で家事まで</span><span class="ph">手が回らないときに。</span><br><span class="ph">家事代行サービスの</span><span class="ph">内容・料金を</span><span class="ph">確認できます。</span></p>
-      <div class="ad-banner"><a href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="300" height="250" alt="家事代行サービス" src="https://www29.a8.net/svt/bgt?aid=261116222847&amp;wid=003&amp;eno=01&amp;mid=s00000027753001005000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" alt=""></div>
+      <div class="ad-banner"><a data-ad="kaji" data-ad-place="privacy" href="https://px.a8.net/svt/ejp?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="300" height="250" alt="家事代行サービス" src="https://www29.a8.net/svt/bgt?aid=261116222847&amp;wid=003&amp;eno=01&amp;mid=s00000027753001005000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGMKE+E0A7PE+5Y56+5ZEMP" alt=""></div>
     </div>
   </aside>
 </div>
+<script src="analytics.js"></script>
 </body>
 </html>

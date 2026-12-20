@@ -1,6 +1,6 @@
 // かいご手帳：電波がなくても開けるようにするための仕組み
-const CACHE = "kaigo-techo-v2";
-const CORE = ["./", "./index.html", "./app.js", "./privacy.html", "./changelog.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
+const CACHE = "kaigo-techo-v3";
+const CORE = ["./", "./index.html", "./app.js", "./analytics.js", "./privacy.html", "./changelog.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
   "./lib/html2canvas.min.js",
   "./lib/jspdf.umd.min.js"];
 self.addEventListener("install", e => {
@@ -14,8 +14,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const isOwn = url.origin === location.origin;
-  if (!isOwn) return; // このサイト以外（広告・文字フォント）には一切かかわらない
-  if (req.mode === "navigate" || url.pathname.endsWith("/app.js")) {
+  if (!isOwn) return; // このサイト以外（広告・文字フォント・計測）には一切かかわらない
+  if (req.mode === "navigate" || url.pathname.endsWith("/app.js") || url.pathname.endsWith("/analytics.js")) {
     // ページ本体：新しい版を優先し、電波がなければ保存した版
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })
       .catch(() => caches.match(req).then(r => r || caches.match("./index.html"))));
